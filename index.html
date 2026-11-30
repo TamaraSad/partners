@@ -69,14 +69,61 @@ header{position:sticky;top:0;z-index:20;background:var(--deep);border-bottom:1px
 .facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;color:#c3d0e4;font-size:14px}
 .facts b{display:block;color:#fff;font:800 24px Archivo,Inter,sans-serif}
 /* relevé */
-.stmt{background:var(--paper);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:rotate(-1.2deg)}
-.stmt-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
-.stmt-h h2{font-size:17px}.stmt-h span{font-size:12px;color:var(--muted)}
+/* téléphone */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.halo{position:absolute;top:6%;left:50%;width:min(420px,90vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(232,169,28,.45) 0%,rgba(34,114,184,.35) 45%,transparent 70%);filter:blur(10px)}
+.phone{position:relative;width:min(290px,76vw);aspect-ratio:290/590;background:#060b16;border-radius:46px;padding:12px;box-shadow:0 0 0 2px #2a3550,0 40px 80px -24px rgba(0,0,0,.7),inset 0 0 0 2px #1a2236;transform:rotate(3deg)}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:34%;height:24px;background:#060b16;border-radius:0 0 16px 16px;z-index:2}
+.screens{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:34px;background:#f4f6fb;scrollbar-width:none;outline:none}
+.screens::-webkit-scrollbar{display:none}
+.scr{flex:0 0 100%;scroll-snap-align:start;padding:42px 16px 16px;color:#13213a;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.apphd{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 1px 0 #e3e8f2}
+.applogo{width:74px;height:37px;display:block}
+.av{width:30px;height:30px;border-radius:50%;background:#002d72;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.ttl{font-size:15px;padding:8px 0}.mut{font-size:11px;color:#6a7894}
+.eyebrow{font-size:11px;color:#6a7894;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kpis div{background:#fff;border-radius:12px;padding:8px}
+.kpis span{display:block;font-size:10px;color:#6a7894}.kpis b{font-size:16px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;background:#fff;border-radius:12px;padding:10px}
+.bars i{flex:1;height:var(--h);background:linear-gradient(#2272b8,#002d72);border-radius:5px 5px 2px 2px}
+.bars i:nth-child(6){background:linear-gradient(#f4c04a,#e8a91c)}
+.days{display:flex;gap:6px;padding:0 10px;font-size:10px;color:#6a7894}.days span{flex:1;text-align:center}
+.pill-ok{margin-top:auto;background:#e3f4ea;color:#1f7a50;font-weight:700;border-radius:999px;padding:8px;text-align:center}
+.scr .row{background:#fff;border-radius:10px;padding:9px 10px;border:0;font-size:13px}
+.scr .row.total{background:#002d72;color:#fff;font-size:15px;padding:12px 10px}
+.scr .row.total span:last-child{color:#f4c04a}
+.tiny{font-size:10px;color:#6a7894;margin-top:auto}
+.code{background:#fff;border:2px dashed #e8a91c;border-radius:14px;padding:16px;text-align:center}
+.code span{display:block;font:800 24px Archivo,Inter,sans-serif;letter-spacing:2px;color:#002d72}
+.code small{font-size:10px;color:#6a7894}
+.share{display:flex;flex-wrap:wrap;gap:6px}
+.share span{background:#fff;border:1px solid #dfe5f0;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:600}
+.share span.on{background:#002d72;color:#fff;border-color:#002d72}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.uses div{background:#fff;border-radius:12px;padding:10px}.uses b{display:block;font-size:20px}.uses span{font-size:10px;color:#6a7894}
+.paid{background:#fff;border-radius:16px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ok{width:44px;height:44px;border-radius:50%;background:#1f8a5b;color:#fff;font-size:22px;display:grid;place-items:center}
+.paid b{font:800 22px Archivo,Inter,sans-serif;color:#13213a}.paid small{font-size:11px;color:#6a7894}
+.hist{display:grid;gap:4px;margin-top:auto}
+.hist div{display:flex;justify-content:space-between;background:#fff;border-radius:10px;padding:8px 10px;font-size:12px}.hist b{color:#1f7a50}
+.chip{position:absolute;z-index:3;background:#fff;color:#13213a;border-radius:999px;padding:8px 14px;font-size:13px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
+.chip b{color:#1f8a5b}
+.c1{top:2%;left:-4%;animation:float 6s ease-in-out infinite}
+.c2{bottom:20%;right:-6%;animation:float 6s ease-in-out -3s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:560px){.c1{top:0;left:0}.c2{bottom:16%;right:0}.chip{font-size:12px}}
+.dots{display:flex;align-items:center;gap:8px;margin-top:18px;position:relative;z-index:3}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:#4d6fa3;cursor:pointer;padding:0;transition:width .2s}
+.dot.on{width:26px;border-radius:6px;background:var(--gold)}
+.nav-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #3b5f93;background:transparent;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.nav-arrow:focus-visible,.dot:focus-visible,.screens:focus-visible{outline:3px solid #7fd1a8;outline-offset:2px}
+.illu{font-size:12px;color:#8fa3c4;margin-top:8px}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 .row.total{border-bottom:0;padding-top:14px;font-weight:800;font-size:19px}
 .row.total span:last-child{color:var(--green)}
-.stmt small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+
 /* bands */
 section{padding:clamp(40px,6vw,76px) 0}
 section.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -160,7 +207,7 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
 .mcta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);border-top:1px solid #123e7a;padding:10px 14px;gap:10px;align-items:center;color:#fff}
 .mcta div{flex:1;font-size:13px;line-height:1.3}
 @media(max-width:860px){.mcta{display:flex}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.stmt{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.phone{transform:none}.chip{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -206,14 +253,62 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
         <div><b>Gratuit</b>inscription au programme</div>
       </div>
     </div>
-    <div class="stmt" aria-label="Exemple de relevé de commission">
-      <div class="stmt-h"><h2>Relevé de commission</h2><span>exemple · 1 mois</span></div>
-      <div class="row"><span>Joueurs actifs</span><span id="sP">40</span></div>
-      <div class="row"><span>Revenu net / joueur</span><span id="sN">6 000 FCFA</span></div>
-      <div class="row"><span>Revenu net total</span><span id="sT">240 000 FCFA</span></div>
-      <div class="row"><span>Taux RevShare</span><span id="sR">30 %</span></div>
-      <div class="row total"><span>Votre commission</span><span id="sC">72 000 FCFA</span></div>
-      <small>Exemple fictif calculé par le simulateur plus bas. Vos résultats réels peuvent être nuls ou négatifs.</small>
+    <div class="stage" aria-roledescription="carrousel" aria-label="Aperçu de l'espace partenaire">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="chip c1" aria-hidden="true"><b>+12</b> inscriptions aujourd'hui</div>
+      <div class="chip c2" aria-hidden="true">RevShare <b id="chipR">30 %</b></div>
+      <div class="phone">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="screens" id="screens" tabindex="0">
+          <!-- 1. Tableau de bord -->
+          <div class="scr" role="group" aria-label="Écran 1 sur 4 : tableau de bord">
+            <div class="apphd"><svg class="applogo" role="img" aria-label="1xBet Partners"><use href="#logo1xp"/></svg><span class="av">AK</span></div>
+            <p class="eyebrow">Tableau de bord · cette semaine</p>
+            <div class="kpis">
+              <div><span>Clics</span><b>1 284</b></div>
+              <div><span>Inscrits</span><b>96</b></div>
+              <div><span>Dépôts</span><b>41</b></div>
+            </div>
+            <p class="eyebrow">Commissions, 7 derniers jours</p>
+            <div class="bars" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:70%"></i><i style="--h:61%"></i><i style="--h:88%"></i><i style="--h:76%"></i></div>
+            <div class="days" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="pill-ok">Paiement prévu mardi</div>
+          </div>
+          <!-- 2. Relevé (relié au simulateur) -->
+          <div class="scr" role="group" aria-label="Écran 2 sur 4 : relevé de commission">
+            <div class="apphd"><b class="ttl">Relevé du mois</b><span class="mut">exemple</span></div>
+            <div class="row"><span>Joueurs actifs</span><span id="sP">40</span></div>
+            <div class="row"><span>Revenu net / joueur</span><span id="sN">6 000 FCFA</span></div>
+            <div class="row"><span>Revenu net total</span><span id="sT">240 000 FCFA</span></div>
+            <div class="row"><span>Taux RevShare</span><span id="sR">30 %</span></div>
+            <div class="row total"><span>Commission</span><span id="sC">72 000 FCFA</span></div>
+            <p class="tiny">Calculé avec le simulateur plus bas. Résultats réels variables.</p>
+          </div>
+          <!-- 3. Code promo -->
+          <div class="scr" role="group" aria-label="Écran 3 sur 4 : votre code promo">
+            <div class="apphd"><b class="ttl">Mon code promo</b><span class="mut">actif</span></div>
+            <div class="code"><span>MONCODE</span><small>À saisir à l'inscription</small></div>
+            <p class="eyebrow">Partager</p>
+            <div class="share"><span>WhatsApp</span><span>Telegram</span><span>TikTok</span><span>Facebook</span></div>
+            <p class="eyebrow">Utilisations</p>
+            <div class="uses"><div><b>214</b><span>ce mois</span></div><div><b>58 %</b><span>avec dépôt</span></div></div>
+          </div>
+          <!-- 4. Paiement -->
+          <div class="scr" role="group" aria-label="Écran 4 sur 4 : paiement reçu">
+            <div class="apphd"><b class="ttl">Paiements</b><span class="mut">hebdo</span></div>
+            <div class="paid"><span class="ok" aria-hidden="true">✓</span><b id="paidV">72 000 FCFA</b><small>Commission versée</small></div>
+            <p class="eyebrow">Méthode</p>
+            <div class="share"><span class="on">USDT</span><span>Skrill</span><span>Neteller</span><span>Virement</span></div>
+            <div class="hist"><div><span>Semaine 47</span><b>Versé</b></div><div><span>Semaine 46</span><b>Versé</b></div><div><span>Semaine 45</span><b>Versé</b></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="dots" role="tablist" aria-label="Choisir un écran">
+        <button type="button" class="nav-arrow" id="prev" aria-label="Écran précédent">‹</button>
+        <button type="button" class="dot on" aria-label="Écran 1"></button><button type="button" class="dot" aria-label="Écran 2"></button><button type="button" class="dot" aria-label="Écran 3"></button><button type="button" class="dot" aria-label="Écran 4"></button>
+        <button type="button" class="nav-arrow" id="next" aria-label="Écran suivant">›</button>
+      </div>
+      <p class="illu">Illustration · chiffres d'exemple</p>
     </div>
   </div>
 </div>
@@ -462,7 +557,37 @@ const calc = () => {
   $('sP').textContent = p; $('sN').textContent = fmt(n) + ' FCFA';
   $('sT').textContent = fmt(total) + ' FCFA'; $('sR').textContent = r + ' %';
   $('sC').textContent = fmt(com) + ' FCFA';
+  $('paidV').textContent = fmt(com) + ' FCFA';
+  $('chipR').textContent = r + ' %';
 };
+
+/* Carrousel du téléphone : défilement auto, swipe, points, flèches, clavier */
+const track = $('screens'), dots = [...document.querySelectorAll('.dot')];
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, timer = null;
+const go = i => {
+  cur = (i + dots.length) % dots.length;
+  track.scrollTo({ left: track.clientWidth * cur, behavior: reduce ? 'auto' : 'smooth' });
+};
+const mark = () => dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-selected', k === cur); });
+track.addEventListener('scroll', () => {
+  const i = Math.round(track.scrollLeft / track.clientWidth);
+  if (i !== cur) { cur = i; }
+  mark();
+}, { passive: true });
+const stop = () => { clearInterval(timer); timer = null; };
+const start = () => { if (!reduce && !timer) timer = setInterval(() => go(cur + 1), 4000); };
+dots.forEach((d, k) => d.addEventListener('click', () => { stop(); go(k); }));
+$('prev').addEventListener('click', () => { stop(); go(cur - 1); });
+$('next').addEventListener('click', () => { stop(); go(cur + 1); });
+track.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { stop(); go(cur + 1); }
+  if (e.key === 'ArrowLeft') { stop(); go(cur - 1); }
+});
+['pointerdown', 'touchstart', 'mouseenter', 'focusin'].forEach(ev => track.addEventListener(ev, stop, { passive: true }));
+track.addEventListener('mouseleave', start);
+window.addEventListener('resize', () => go(cur));
+mark(); start();
 [cP, cN, cR].forEach(i => i.addEventListener('input', calc));
 calc();
 
