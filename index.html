@@ -8,6 +8,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://tamarasad.github.io/partners/">
 <link rel="alternate" hreflang="fr" href="https://tamarasad.github.io/partners/">
+<link rel="alternate" hreflang="en" href="https://tamarasad.github.io/partners/en/">
 <link rel="alternate" hreflang="x-default" href="https://tamarasad.github.io/partners/">
 <meta name="theme-color" content="#00214f">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -16,6 +17,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="AffiliAfrique">
 <meta property="og:title" content="Rejoignez le programme d'affiliation 1xBet : jusqu'à 40 % à vie">
 <meta property="og:description" content="Devenez partenaire 1xBet : jusqu&#x27;à 40 % de commission à vie, paiement chaque semaine, inscription gratuite. Monétisez votre audience foot avec 1xPartners !">
@@ -37,7 +39,10 @@
    "@id": "https://tamarasad.github.io/partners/#website",
    "url": "https://tamarasad.github.io/partners/",
    "name": "AffiliAfrique",
-   "inLanguage": "fr"
+   "inLanguage": [
+    "fr",
+    "en"
+   ]
   },
   {
    "@type": "WebPage",
@@ -361,6 +366,14 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
 .mcta div{flex:1;font-size:13px;line-height:1.3}
 @media(max-width:860px){.mcta{display:flex}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.phone{transform:none}.chip{animation:none}}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid #3b5f93;border-radius:999px;overflow:hidden}
+.lang a{display:flex;align-items:center;min-height:34px;padding:0 11px;font-size:13px;font-weight:700;color:#b8c7de;text-decoration:none}
+.lang a:hover{color:#fff}
+.lang a[aria-current]{background:var(--gold);color:#fff}
+.lang a:focus-visible{outline:3px solid #7fd1a8;outline-offset:-3px}
+@media(max-width:420px){.hdr-r{gap:8px}.lang a{padding:0 8px}}
+@media(max-width:560px){.hdr-r .btn{display:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,7 +388,7 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#">Affili<span>Afrique</span></a>
+    <a class="logo" href="./">Affili<span>Afrique</span></a>
     <ul class="menu">
       <li><a href="#fonctionnement">Fonctionnement</a></li>
       <li><a href="#commission">Commission</a></li>
@@ -385,7 +398,10 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn sm js-aff" href="https://partners1xbet.com/sign-up?tag=d_4933460m_2528c_" rel="sponsored nofollow noopener" target="_blank">Devenir partenaire</a>
+    <div class="hdr-r">
+      <nav class="lang" aria-label="Langue"><a href="./" hreflang="fr" aria-current="page">FR</a><a href="en/" hreflang="en" lang="en">EN</a></nav>
+      <a class="btn sm js-aff" href="https://partners1xbet.com/sign-up?tag=d_4933460m_2528c_" rel="sponsored nofollow noopener" target="_blank">Devenir partenaire</a>
+    </div>
   </div>
 </header>
 
@@ -691,7 +707,7 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
 <footer>
   <div class="wrap">
     <p>Les conditions du programme (taux, seuils, méthodes de paiement) sont fixées par 1xPartners et peuvent changer. Vérifiez-les dans votre espace partenaire.</p>
-    <p>Les jeux d'argent sont interdits aux mineurs et comportent des risques de dépendance. © 2026 AffiliAfrique · <a href="#faq">FAQ</a> · Mentions légales · <a href="#contact">Contact</a></p>
+    <p>Les jeux d'argent sont interdits aux mineurs et comportent des risques de dépendance. © 2026 AffiliAfrique · <a href="#faq">FAQ</a> · Mentions légales · <a href="#contact">Contact</a> · <a href="en/" hreflang="en" lang="en">English version</a></p>
   </div>
 </footer>
 
