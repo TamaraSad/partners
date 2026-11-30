@@ -349,6 +349,12 @@ details p{color:var(--muted);margin-top:10px;font-size:15px}
 .cform .btn{width:100%}
 .fmsg{margin-top:12px;font-size:14px;min-height:20px}
 .fmsg.ok{color:var(--green);font-weight:600}.fmsg.err{color:var(--red)}
+.totop{position:fixed;right:20px;bottom:24px;z-index:35;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,33,79,.6);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .15s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:#3a95ef}
+.totop:focus-visible{outline:3px solid #7fd1a8;outline-offset:3px}
+.totop svg{width:22px;height:22px}
+@media(max-width:860px){.totop{right:14px;bottom:84px;width:44px;height:44px}}
 footer{background:var(--deep);color:#9fb0cc;font-size:13px;padding:36px 0 96px}
 footer p+p{margin-top:8px}footer a{color:#d3ddee}
 .mcta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);border-top:1px solid #123e7a;padding:10px 14px;gap:10px;align-items:center;color:#fff}
@@ -689,6 +695,7 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
   </div>
 </footer>
 
+<button type="button" class="totop" id="totop" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="mcta"><div>Programme partenaire 1xBet<br>Inscription gratuite</div><a class="btn sm js-aff" href="https://partners1xbet.com/sign-up?tag=d_4933460m_2528c_" rel="sponsored nofollow noopener" target="_blank">Devenir partenaire</a></div>
 
 <script>
@@ -742,6 +749,12 @@ track.addEventListener('keydown', e => {
 track.addEventListener('mouseleave', start);
 window.addEventListener('resize', () => go(cur));
 mark(); start();
+/* Bouton retour en haut */
+const top = $('totop');
+const onScroll = () => top.classList.toggle('on', window.scrollY > 600);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
 [cP, cN, cR].forEach(i => i.addEventListener('input', calc));
 calc();
 
