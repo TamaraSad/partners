@@ -112,7 +112,7 @@ header{position:sticky;top:0;z-index:20;background:var(--deep);border-bottom:1px
 .c1{top:2%;left:-4%;animation:float 6s ease-in-out infinite}
 .c2{bottom:20%;right:-6%;animation:float 6s ease-in-out -3s infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
-@media(max-width:560px){.c1{top:0;left:0}.c2{bottom:16%;right:0}.chip{font-size:12px}}
+@media(max-width:560px){.c1{top:0;left:0}.c2{display:none}.chip{font-size:12px}}
 .dots{display:flex;align-items:center;gap:8px;margin-top:18px;position:relative;z-index:3}
 .dot{width:10px;height:10px;border-radius:50%;border:0;background:#4d6fa3;cursor:pointer;padding:0;transition:width .2s}
 .dot.on{width:26px;border-radius:6px;background:var(--gold)}
@@ -261,7 +261,7 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
         <div class="notch" aria-hidden="true"></div>
         <div class="screens" id="screens" tabindex="0">
           <!-- 1. Tableau de bord -->
-          <div class="scr" role="group" aria-label="Écran 1 sur 4 : tableau de bord">
+          <div class="scr" role="group" aria-label="Écran 1 sur 3 : tableau de bord">
             <div class="apphd"><svg class="applogo" role="img" aria-label="1xBet Partners"><use href="#logo1xp"/></svg><span class="av">AK</span></div>
             <p class="eyebrow">Tableau de bord · cette semaine</p>
             <div class="kpis">
@@ -275,7 +275,7 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
             <div class="pill-ok">Paiement prévu mardi</div>
           </div>
           <!-- 2. Relevé (relié au simulateur) -->
-          <div class="scr" role="group" aria-label="Écran 2 sur 4 : relevé de commission">
+          <div class="scr" role="group" aria-label="Écran 2 sur 3 : relevé de commission">
             <div class="apphd"><b class="ttl">Relevé du mois</b><span class="mut">exemple</span></div>
             <div class="row"><span>Joueurs actifs</span><span id="sP">40</span></div>
             <div class="row"><span>Revenu net / joueur</span><span id="sN">6 000 FCFA</span></div>
@@ -284,17 +284,8 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
             <div class="row total"><span>Commission</span><span id="sC">72 000 FCFA</span></div>
             <p class="tiny">Calculé avec le simulateur plus bas. Résultats réels variables.</p>
           </div>
-          <!-- 3. Code promo -->
-          <div class="scr" role="group" aria-label="Écran 3 sur 4 : votre code promo">
-            <div class="apphd"><b class="ttl">Mon code promo</b><span class="mut">actif</span></div>
-            <div class="code"><span>MONCODE</span><small>À saisir à l'inscription</small></div>
-            <p class="eyebrow">Partager</p>
-            <div class="share"><span>WhatsApp</span><span>Telegram</span><span>TikTok</span><span>Facebook</span></div>
-            <p class="eyebrow">Utilisations</p>
-            <div class="uses"><div><b>214</b><span>ce mois</span></div><div><b>58 %</b><span>avec dépôt</span></div></div>
-          </div>
-          <!-- 4. Paiement -->
-          <div class="scr" role="group" aria-label="Écran 4 sur 4 : paiement reçu">
+          <!-- 3. Paiement -->
+          <div class="scr" role="group" aria-label="Écran 3 sur 3 : paiement reçu">
             <div class="apphd"><b class="ttl">Paiements</b><span class="mut">hebdo</span></div>
             <div class="paid"><span class="ok" aria-hidden="true">✓</span><b id="paidV">72 000 FCFA</b><small>Commission versée</small></div>
             <p class="eyebrow">Méthode</p>
@@ -305,7 +296,7 @@ footer p+p{margin-top:8px}footer a{color:#d3ddee}
       </div>
       <div class="dots" role="tablist" aria-label="Choisir un écran">
         <button type="button" class="nav-arrow" id="prev" aria-label="Écran précédent">‹</button>
-        <button type="button" class="dot on" aria-label="Écran 1"></button><button type="button" class="dot" aria-label="Écran 2"></button><button type="button" class="dot" aria-label="Écran 3"></button><button type="button" class="dot" aria-label="Écran 4"></button>
+        <button type="button" class="dot on" aria-label="Écran 1"></button><button type="button" class="dot" aria-label="Écran 2"></button><button type="button" class="dot" aria-label="Écran 3"></button>
         <button type="button" class="nav-arrow" id="next" aria-label="Écran suivant">›</button>
       </div>
       <p class="illu">Illustration · chiffres d'exemple</p>
